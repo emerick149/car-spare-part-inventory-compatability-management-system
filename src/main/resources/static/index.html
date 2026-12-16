@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>PartsDesk — Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="#" aria-label="PartsDesk home">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1.5 4v7h-2v-2H5.5v2h-2v-7L5 7Zm1.4 2-1 2.7h13.2l-1-2.7H6.4ZM7 13a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 7 13Zm10 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM7 7V5.8C7 4.8 7.8 4 8.8 4h6.4c1 0 1.8.8 1.8 1.8V7h-2V6h-6v1H7Z"/></svg></span>
+            <span class="brand-name">parts<span>desk</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+            <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+            <button class="nav-link" data-view="inventory"><span class="nav-icon">▤</span> Inventory <span class="nav-count" id="nav-part-count">—</span></button>
+            <button class="nav-link" data-view="compatibility"><span class="nav-icon">⌁</span> Compatibility</button>
+            <button class="nav-link hidden" data-view="orders" data-auth-only><span class="nav-icon">▣</span> <span id="orders-nav-label">My orders</span></button>
+            <button class="nav-link hidden" data-view="customers" data-admin-only><span class="nav-icon">♙</span> Customers</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span class="help-icon">✳</span>
+                <strong>Need a hand?</strong>
+                <p>Keep your parts and fitments in sync.</p>
+                <a href="mailto:support@partsdesk.local">Contact support <span>↗</span></a>
+            </div>
+            <div class="user-profile">
+                <div class="avatar" id="profile-avatar">?</div>
+                <div class="user-details"><strong id="profile-name">Welcome</strong><span id="profile-role">Browse as a guest</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+            <div class="topbar-actions">
+                <span class="today-label" id="today-label"></span>
+                <button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme"><span id="theme-symbol">☾</span></button>
+                <button class="cart-button hidden" id="cart-open-button" data-auth-only aria-label="Open shopping cart">▣ <span>Cart</span><b id="cart-count">0</b></button>
+                <button class="secondary-button auth-open-button" id="auth-open-button">Sign in</button>
+                <button class="secondary-button hidden" id="signout-button">Sign out</button>
+                <div class="top-avatar hidden" id="top-avatar">?</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section id="overview-view" class="view-panel">
+                <div class="page-heading">
+                    <div><p class="eyebrow" id="overview-eyebrow">PARTS FOR EVERY JOURNEY</p><h1 id="overview-title">Find the right part <span class="wave">✦</span></h1><p class="page-subtitle" id="overview-subtitle">Explore our catalog and find parts that fit your vehicle.</p></div>
+                    <button class="primary-button hidden" id="add-part-button" data-admin-only><span class="plus">+</span> Add a part</button>
+                </div>
+
+                <div class="stats-grid hidden" id="admin-stats" data-admin-only>
+                    <article class="stat-card"><div class="stat-top"><span>Total parts</span><span class="stat-icon indigo">▤</span></div><div class="stat-value" id="stat-parts">—</div><div class="stat-caption"><span class="caption-dot green-dot"></span>Unique parts in your catalog</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Units in stock</span><span class="stat-icon blue">▣</span></div><div class="stat-value" id="stat-units">—</div><div class="stat-caption"><span class="caption-dot blue-dot"></span>Across all storage locations</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon amber">⌁</span></div><div class="stat-value" id="stat-low">—</div><div class="stat-caption"><span id="low-stock-caption">At or below reorder level</span></div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Inventory value</span><span class="stat-icon mint">$</span></div><div class="stat-value" id="stat-value">—</div><div class="stat-caption"><span class="caption-dot green-dot"></span>Based on current unit prices</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Customer accounts</span><span class="stat-icon indigo">♙</span></div><div class="stat-value" id="stat-customers">—</div><div class="stat-caption">Registered customers</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Customer orders</span><span class="stat-icon blue">▣</span></div><div class="stat-value" id="stat-orders">—</div><div class="stat-caption">All-time order count</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>New orders</span><span class="stat-icon amber">⌁</span></div><div class="stat-value" id="stat-new-orders">—</div><div class="stat-caption">Awaiting admin review</div></article>
+                </div>
+
+                <section class="content-card admin-orders-card hidden" id="admin-orders-card" data-admin-only>
+                    <div class="card-heading"><div><h2>Recent customer orders</h2><p>Latest orders placed by your customers.</p></div><button class="text-button" data-go="orders">Manage all orders <span>→</span></button></div>
+                    <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="admin-recent-orders"></tbody></table><div class="empty-state hidden" id="admin-orders-empty">No customer orders have been placed yet.</div></div>
+                    <div class="table-footer"><span id="admin-orders-count">0 orders</span><button class="text-button" data-go="customers">View customers <span>→</span></button></div>
+                </section>
+
+                <section class="content-card inventory-card">
+                    <div class="card-heading">
+                        <div><h2>Parts inventory</h2><p>A quick look at what’s on your shelves.</p></div>
+                        <button class="text-button" data-go="inventory">View all parts <span>→</span></button>
+                    </div>
+                    <div class="table-toolbar">
+                        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="overview-search" type="search" placeholder="Search parts..." aria-label="Search parts"></label>
+                        <button class="filter-button" id="overview-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg> Filter <span class="filter-indicator"></span></button>
+                    </div>
+                    <div class="table-wrap">
+                        <table><thead><tr><th>PART</th><th>CATEGORY</th><th>BRAND</th><th>STOCK LEVEL</th><th>UNIT PRICE</th><th>LOCATION</th><th></th></tr></thead><tbody id="overview-parts"></tbody></table>
+                        <div class="empty-state hidden" id="overview-empty">No parts found. Try adjusting your search.</div>
+                    </div>
+                    <div class="table-footer"><span id="overview-count">Loading parts…</span><button class="text-button" data-go="inventory">Go to inventory <span>→</span></button></div>
+                </section>
+
+                <div class="lower-grid" id="overview-lower">
+                    <section class="content-card fitment-card"><div class="card-heading"><div><h2>Recent compatibility</h2><p>Parts matched to vehicles.</p></div><button class="text-button" data-go="compatibility">View all <span>→</span></button></div><div class="fitment-list" id="recent-fitments"></div></section>
+                    <section class="content-card stock-card"><div class="card-heading"><div><h2>Stock attention</h2><p>Parts that may need a reorder.</p></div><span class="attention-count" id="attention-count">0</span></div><div class="attention-list" id="attention-list"></div></section>
+                </div>
+            </section>
+
+            <section id="inventory-view" class="view-panel hidden">
+                <div class="page-heading"><div><p class="eyebrow">PARTS CATALOG</p><h1>Inventory</h1><p class="page-subtitle" id="inventory-subtitle">Browse available parts, prices, and stock levels.</p></div><button class="primary-button hidden" id="inventory-add-button" data-admin-only><span class="plus">+</span> Add a part</button></div>
+                <section class="content-card inventory-card full-inventory">
+                    <div class="card-heading"><div><h2>All parts <span class="heading-count" id="inventory-heading-count">0</span></h2><p>Search, filter, and manage your catalog.</p></div></div>
+                    <div class="table-toolbar">
+                        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="inventory-search" type="search" placeholder="Search by part, SKU, or brand..." aria-label="Search inventory"></label>
+                        <select class="select-filter" id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+                        <select class="select-filter" id="stock-filter" aria-label="Filter by stock level"><option value="">All stock levels</option><option value="low">Low stock</option><option value="out">Out of stock</option><option value="healthy">In stock</option></select>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>PART</th><th>CATEGORY</th><th>BRAND</th><th>STOCK LEVEL</th><th>UNIT PRICE</th><th>LOCATION</th><th></th></tr></thead><tbody id="inventory-parts"></tbody></table><div class="empty-state hidden" id="inventory-empty">No parts match those filters.</div></div>
+                    <div class="table-footer"><span id="inventory-count"></span><span class="muted-small">Stock status updates automatically</span></div>
+                </section>
+            </section>
+
+            <section id="compatibility-view" class="view-panel hidden">
+                <div class="page-heading"><div><p class="eyebrow">VEHICLE FITMENTS</p><h1>Compatibility</h1><p class="page-subtitle">Know exactly which parts fit which vehicles.</p></div><button class="primary-button hidden" id="add-fitment-button" data-admin-only><span class="plus">+</span> Add compatibility</button></div>
+                <section class="content-card compatibility-card">
+                    <div class="card-heading"><div><h2>Vehicle compatibility <span class="heading-count" id="fitment-heading-count">0</span></h2><p>Browse vehicle applications across your parts catalog.</p></div></div>
+                    <div class="table-toolbar"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="fitment-search" type="search" placeholder="Search make, model, or part..." aria-label="Search compatibility"></label></div>
+                    <div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>YEAR RANGE</th><th>ENGINE</th><th>COMPATIBLE PART</th><th>SKU</th><th></th></tr></thead><tbody id="fitment-rows"></tbody></table><div class="empty-state hidden" id="fitment-empty">No vehicle compatibility records found.</div></div>
+                    <div class="table-footer"><span id="fitment-count"></span><span class="muted-small">Fitment data is linked to your parts inventory</span></div>
+                </section>
+            </section>
+            <section id="orders-view" class="view-panel hidden">
+                <div class="page-heading"><div><p class="eyebrow">ORDER ACTIVITY</p><h1 id="orders-title">My orders</h1><p class="page-subtitle" id="orders-subtitle">Track your spare-parts orders.</p></div></div>
+                <section class="content-card full-inventory"><div class="card-heading"><div><h2>Order history <span class="heading-count" id="orders-heading-count">0</span></h2><p id="orders-card-subtitle">Your recent orders appear here.</p></div></div>
+                    <div class="table-wrap"><table><thead id="orders-head"></thead><tbody id="orders-rows"></tbody></table><div class="empty-state hidden" id="orders-empty">No orders yet. Browse the inventory to get started.</div></div>
+                    <div class="table-footer"><span id="orders-count"></span><span class="muted-small">Order totals are recorded at checkout</span></div>
+                </section>
+            </section>
+            <section id="customers-view" class="view-panel hidden">
+                <div class="page-heading"><div><p class="eyebrow">CUSTOMER ACCOUNTS</p><h1>Customers</h1><p class="page-subtitle">Customer accounts and their order activity.</p></div></div>
+                <section class="content-card full-inventory"><div class="card-heading"><div><h2>Registered customers <span class="heading-count" id="customers-heading-count">0</span></h2><p>Accounts created through customer registration.</p></div></div>
+                    <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>JOINED</th><th>ORDERS</th></tr></thead><tbody id="customers-rows"></tbody></table><div class="empty-state hidden" id="customers-empty">No customer accounts have registered yet.</div></div>
+                    <div class="table-footer"><span id="customers-count"></span><span class="muted-small">Admin account details are not shown here</span></div>
+                </section>
+            </section>
+            <footer class="page-footer"><span>PartsDesk <span class="footer-dot">·</span> Car parts, made simple.</span><span>Inventory synced with your database <span class="sync-dot"></span></span></footer>
+        </div>
+    </main>
+</div>
+
+<dialog id="part-dialog" class="app-dialog">
+    <form id="part-form">
+        <div class="dialog-heading"><div><p class="eyebrow">PART DETAILS</p><h2 id="part-dialog-title">Add a part</h2><p>Enter the part information for your catalog.</p></div><button type="button" class="dialog-close" data-close="part-dialog" aria-label="Close dialog">×</button></div>
+        <input type="hidden" id="part-id">
+        <div class="form-grid">
+            <label>Part name <input name="name" required maxlength="120" placeholder="e.g. Ceramic brake pad set"></label>
+            <label>SKU <input name="sku" required maxlength="40" placeholder="e.g. BRK-1042"></label>
+            <label>Category <input name="category" required maxlength="60" placeholder="e.g. Brakes"></label>
+            <label>Brand <input name="brand" required maxlength="80" placeholder="e.g. Brembo"></label>
+            <label>Quantity in stock <input name="quantity" type="number" min="0" required value="0"></label>
+            <label>Reorder level <input name="reorderLevel" type="number" min="0" required value="5"></label>
+            <label>Unit price ($) <input name="unitPrice" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+            <label>Shelf location <input name="shelfLocation" maxlength="40" placeholder="e.g. A1-04"></label>
+            <label class="form-wide">Description <textarea name="description" rows="3" maxlength="500" placeholder="Optional details about this part"></textarea></label>
+        </div>
+        <p class="form-error hidden" id="part-form-error"></p>
+        <div class="dialog-actions"><button type="button" class="secondary-button" data-close="part-dialog">Cancel</button><button type="submit" class="primary-button" id="part-submit-button">Save part</button></div>
+    </form>
+</dialog>
+
+<dialog id="auth-dialog" class="app-dialog auth-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">PARTSDESK ACCOUNT</p><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to order parts and track your purchases.</p></div><button type="button" class="dialog-close" data-close="auth-dialog" aria-label="Close dialog">×</button></div>
+    <div class="auth-tabs"><button type="button" class="auth-tab active" data-auth-mode="customer">Customer sign in</button><button type="button" class="auth-tab" data-auth-mode="admin">Admin sign in</button><button type="button" class="auth-tab" data-auth-mode="register">Create account</button></div>
+    <form id="login-form" class="auth-form">
+        <input id="login-role" name="role" type="hidden" value="CUSTOMER">
+        <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required maxlength="72" autocomplete="current-password" placeholder="Your password"></label>
+        <p class="form-error hidden" id="login-error"></p>
+        <button type="submit" class="primary-button auth-submit" id="login-submit-button">Sign in</button>
+    </form>
+    <form id="register-form" class="auth-form hidden">
+        <label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" required minlength="10" maxlength="72" autocomplete="new-password" placeholder="At least 10 characters"></label>
+        <p class="auth-note">Customer accounts can browse and place orders. Admin access is managed separately.</p>
+        <p class="form-error hidden" id="register-error"></p>
+        <button type="submit" class="primary-button auth-submit">Create customer account</button>
+    </form>
+</dialog>
+
+<dialog id="cart-dialog" class="app-dialog cart-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2><p>Review quantities before placing your order.</p></div><button type="button" class="dialog-close" data-close="cart-dialog" aria-label="Close dialog">×</button></div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-total"><span>Order total</span><strong id="cart-total">$0.00</strong></div>
+    <p class="auth-note">Placing an order reserves the available stock. Payment is not collected on this demo site.</p>
+    <p class="form-error hidden" id="cart-error"></p>
+    <div class="dialog-actions"><button type="button" class="secondary-button" data-close="cart-dialog">Continue shopping</button><button type="button" class="primary-button" id="checkout-button">Place order</button></div>
+</dialog>
+
+<dialog id="fitment-dialog" class="app-dialog">
+    <form id="fitment-form">
+        <div class="dialog-heading"><div><p class="eyebrow">VEHICLE APPLICATION</p><h2>Add compatibility</h2><p>Connect an inventory part to a vehicle.</p></div><button type="button" class="dialog-close" data-close="fitment-dialog" aria-label="Close dialog">×</button></div>
+        <div class="form-grid">
+            <label class="form-wide">Spare part <select name="partId" id="fitment-part-select" required><option value="">Choose a part...</option></select></label>
+            <label>Vehicle make <input name="make" required maxlength="60" placeholder="e.g. Toyota"></label>
+            <label>Vehicle model <input name="model" required maxlength="80" placeholder="e.g. Corolla"></label>
+            <label>Year from <input name="yearFrom" type="number" min="1900" max="2100" required placeholder="2019"></label>
+            <label>Year to <input name="yearTo" type="number" min="1900" max="2100" required placeholder="2024"></label>
+            <label class="form-wide">Engine <input name="engine" maxlength="80" placeholder="e.g. 1.8L"></label>
+        </div>
+        <p class="form-error hidden" id="fitment-form-error"></p>
+        <div class="dialog-actions"><button type="button" class="secondary-button" data-close="fitment-dialog">Cancel</button><button type="submit" class="primary-button">Save compatibility</button></div>
+    </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
